@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/cuenta.dart';
 import '../providers/cuentas_provider.dart';
+import 'cuenta_detail_screen.dart';
 import 'cuenta_form.dart';
 
 class CuentasScreen extends StatelessWidget {
@@ -66,13 +67,21 @@ class CuentasScreen extends StatelessWidget {
                     title: Text(cuenta.nombre),
                     subtitle: Text(cuenta.tipo.nombre),
                     trailing: Text(
-                      '\$${cuenta.saldo.toStringAsFixed(2)}',
+                      '\$${cuenta.saldoDisponible.toStringAsFixed(2)}',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
-                        color: cuenta.saldo >= 0 ? Colors.green : Colors.red,
+                        color: cuenta.saldoDisponible >= 0 ? Colors.green : Colors.red,
                       ),
                     ),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              CuentaDetailScreen(cuentaId: cuenta.id),
+                        ),
+                      );
+                    },
                   ),
                 );
               },
